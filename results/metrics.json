@@ -1,0 +1,118 @@
+{
+  "counts": {
+    "train": {
+      "n": 341,
+      "malignant": 127,
+      "benign": 214
+    },
+    "validation": {
+      "n": 114,
+      "malignant": 43,
+      "benign": 71
+    },
+    "test": {
+      "n": 114,
+      "malignant": 42,
+      "benign": 72
+    }
+  },
+  "winner": "weighted_logistic",
+  "models": {
+    "baseline_logistic": {
+      "validation": {
+        "ap": 0.9946013289036546,
+        "roc_auc": 0.9957418932197839,
+        "macro_f1": 0.9721203228173148,
+        "precision": 0.9545454545454546,
+        "recall": 0.9767441860465116,
+        "specificity": 0.971830985915493,
+        "accuracy": 0.9736842105263158,
+        "brier": 0.02008272359560676,
+        "tn": 69,
+        "fp": 2,
+        "fn": 1,
+        "tp": 42,
+        "cost": 7,
+        "threshold": 0.5
+      },
+      "fit_seconds": 0.009144509000066137,
+      "test": {
+        "ap": 0.9935613811920433,
+        "roc_auc": 0.9953703703703705,
+        "macro_f1": 0.9715828832571666,
+        "precision": 0.975609756097561,
+        "recall": 0.9523809523809523,
+        "specificity": 0.9861111111111112,
+        "accuracy": 0.9736842105263158,
+        "brier": 0.0214419140498855,
+        "tn": 71,
+        "fp": 1,
+        "fn": 2,
+        "tp": 40,
+        "cost": 11,
+        "threshold": 0.5
+      }
+    },
+    "weighted_logistic": {
+      "validation": {
+        "ap": 0.9949260042283299,
+        "roc_auc": 0.996069439895185,
+        "macro_f1": 0.99062114356232,
+        "precision": 1.0,
+        "recall": 0.9767441860465116,
+        "specificity": 1.0,
+        "accuracy": 0.9912280701754386,
+        "brier": 0.025769431852887062,
+        "tn": 71,
+        "fp": 0,
+        "fn": 1,
+        "tp": 42,
+        "cost": 5,
+        "threshold": 0.95
+      },
+      "fit_seconds": 0.009711950999985675,
+      "test": {
+        "ap": 0.9935613811920433,
+        "roc_auc": 0.9953703703703705,
+        "macro_f1": 0.9105882352941177,
+        "precision": 1.0,
+        "recall": 0.7857142857142857,
+        "specificity": 1.0,
+        "accuracy": 0.9210526315789473,
+        "brier": 0.02420423728549393,
+        "tn": 72,
+        "fp": 0,
+        "fn": 9,
+        "tp": 33,
+        "cost": 45,
+        "threshold": 0.95
+      }
+    },
+    "weighted_forest": {
+      "validation": {
+        "ap": 0.9867484132073865,
+        "roc_auc": 0.9888634130363576,
+        "macro_f1": 0.9718634306869601,
+        "precision": 0.9761904761904762,
+        "recall": 0.9534883720930233,
+        "specificity": 0.9859154929577465,
+        "accuracy": 0.9736842105263158,
+        "brier": 0.03511379980243742,
+        "tn": 70,
+        "fp": 1,
+        "fn": 2,
+        "tp": 41,
+        "cost": 11,
+        "threshold": 0.59
+      },
+      "fit_seconds": 0.25456867799994143
+    }
+  },
+  "artifact_bytes": 3377,
+  "feature_count": 30,
+  "seed": 42,
+  "cost_ratio": "5:1",
+  "test_prevalence": 0.3684210526315789,
+  "duplicate_feature_rows": 0,
+  "missing_cells": 0
+}

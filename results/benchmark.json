@@ -1,0 +1,267 @@
+{
+  "runs": [
+    {
+      "concurrency": 1,
+      "requests": 200,
+      "p50_ms": 3.095081000026312,
+      "p95_ms": 4.175175600079227,
+      "p99_ms": 6.258210019965414,
+      "throughput_rps": 301.5789420344202,
+      "success": 200,
+      "wall_seconds": 0.6631762770000478
+    },
+    {
+      "concurrency": 4,
+      "requests": 200,
+      "p50_ms": 10.68241100006162,
+      "p95_ms": 16.390097149945856,
+      "p99_ms": 19.403523019906288,
+      "throughput_rps": 360.58438136618946,
+      "success": 200,
+      "wall_seconds": 0.5546551939999063
+    }
+  ],
+  "probes": {
+    "valid": {
+      "status": 200,
+      "response": {
+        "record_id": "valid",
+        "malignant_score": 0.0006522433594571559,
+        "flag_for_review": false,
+        "threshold": 0.95,
+        "model_version": "1.0.0",
+        "warnings": []
+      }
+    },
+    "one_null": {
+      "status": 200,
+      "response": {
+        "record_id": "one_null",
+        "malignant_score": 0.0008428768676670538,
+        "flag_for_review": false,
+        "threshold": 0.95,
+        "model_version": "1.0.0",
+        "warnings": [
+          "missing:mean_radius"
+        ]
+      }
+    },
+    "unknown_key": {
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "features"
+            ],
+            "msg": "Value error, exactly the 30 documented feature keys are required",
+            "input": {
+              "mean_radius": 11.41,
+              "mean_texture": 10.82,
+              "mean_perimeter": 73.34,
+              "mean_area": 403.3,
+              "mean_smoothness": 0.09373,
+              "mean_compactness": 0.06685,
+              "mean_concavity": 0.03512,
+              "mean_concave_points": 0.02623,
+              "mean_symmetry": 0.1667,
+              "mean_fractal_dimension": 0.06113,
+              "radius_error": 0.1408,
+              "texture_error": 0.4607,
+              "perimeter_error": 1.103,
+              "area_error": 10.5,
+              "smoothness_error": 0.00604,
+              "compactness_error": 0.01529,
+              "concavity_error": 0.01514,
+              "concave_points_error": 0.00646,
+              "symmetry_error": 0.01344,
+              "fractal_dimension_error": 0.002206,
+              "worst_radius": 12.82,
+              "worst_texture": 15.97,
+              "worst_perimeter": 83.74,
+              "worst_area": 510.5,
+              "worst_smoothness": 0.1548,
+              "worst_compactness": 0.239,
+              "worst_concavity": 0.2102,
+              "worst_concave_points": 0.08958,
+              "worst_symmetry": 0.3016,
+              "worst_fractal_dimension": 0.08523,
+              "unexpected": 1
+            },
+            "ctx": {
+              "error": {}
+            }
+          }
+        ]
+      }
+    },
+    "extreme": {
+      "status": 422,
+      "response": {
+        "detail": {
+          "message": "Out-of-training-range input; manual review required",
+          "warnings": [
+            "outside_training_range:mean_radius"
+          ]
+        }
+      }
+    },
+    "negative": {
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "features"
+            ],
+            "msg": "Value error, mean_radius: expected a finite nonnegative number <= 1000000 or null",
+            "input": {
+              "mean_radius": -1,
+              "mean_texture": 10.82,
+              "mean_perimeter": 73.34,
+              "mean_area": 403.3,
+              "mean_smoothness": 0.09373,
+              "mean_compactness": 0.06685,
+              "mean_concavity": 0.03512,
+              "mean_concave_points": 0.02623,
+              "mean_symmetry": 0.1667,
+              "mean_fractal_dimension": 0.06113,
+              "radius_error": 0.1408,
+              "texture_error": 0.4607,
+              "perimeter_error": 1.103,
+              "area_error": 10.5,
+              "smoothness_error": 0.00604,
+              "compactness_error": 0.01529,
+              "concavity_error": 0.01514,
+              "concave_points_error": 0.00646,
+              "symmetry_error": 0.01344,
+              "fractal_dimension_error": 0.002206,
+              "worst_radius": 12.82,
+              "worst_texture": 15.97,
+              "worst_perimeter": 83.74,
+              "worst_area": 510.5,
+              "worst_smoothness": 0.1548,
+              "worst_compactness": 0.239,
+              "worst_concavity": 0.2102,
+              "worst_concave_points": 0.08958,
+              "worst_symmetry": 0.3016,
+              "worst_fractal_dimension": 0.08523
+            },
+            "ctx": {
+              "error": {}
+            }
+          }
+        ]
+      }
+    },
+    "string": {
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "features"
+            ],
+            "msg": "Value error, mean_radius: expected a finite nonnegative number <= 1000000 or null",
+            "input": {
+              "mean_radius": "bad",
+              "mean_texture": 10.82,
+              "mean_perimeter": 73.34,
+              "mean_area": 403.3,
+              "mean_smoothness": 0.09373,
+              "mean_compactness": 0.06685,
+              "mean_concavity": 0.03512,
+              "mean_concave_points": 0.02623,
+              "mean_symmetry": 0.1667,
+              "mean_fractal_dimension": 0.06113,
+              "radius_error": 0.1408,
+              "texture_error": 0.4607,
+              "perimeter_error": 1.103,
+              "area_error": 10.5,
+              "smoothness_error": 0.00604,
+              "compactness_error": 0.01529,
+              "concavity_error": 0.01514,
+              "concave_points_error": 0.00646,
+              "symmetry_error": 0.01344,
+              "fractal_dimension_error": 0.002206,
+              "worst_radius": 12.82,
+              "worst_texture": 15.97,
+              "worst_perimeter": 83.74,
+              "worst_area": 510.5,
+              "worst_smoothness": 0.1548,
+              "worst_compactness": 0.239,
+              "worst_concavity": 0.2102,
+              "worst_concave_points": 0.08958,
+              "worst_symmetry": 0.3016,
+              "worst_fractal_dimension": 0.08523
+            },
+            "ctx": {
+              "error": {}
+            }
+          }
+        ]
+      }
+    },
+    "all_null": {
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "features"
+            ],
+            "msg": "Value error, at least one observation is required",
+            "input": {
+              "mean_radius": null,
+              "mean_texture": null,
+              "mean_perimeter": null,
+              "mean_area": null,
+              "mean_smoothness": null,
+              "mean_compactness": null,
+              "mean_concavity": null,
+              "mean_concave_points": null,
+              "mean_symmetry": null,
+              "mean_fractal_dimension": null,
+              "radius_error": null,
+              "texture_error": null,
+              "perimeter_error": null,
+              "area_error": null,
+              "smoothness_error": null,
+              "compactness_error": null,
+              "concavity_error": null,
+              "concave_points_error": null,
+              "symmetry_error": null,
+              "fractal_dimension_error": null,
+              "worst_radius": null,
+              "worst_texture": null,
+              "worst_perimeter": null,
+              "worst_area": null,
+              "worst_smoothness": null,
+              "worst_compactness": null,
+              "worst_concavity": null,
+              "worst_concave_points": null,
+              "worst_symmetry": null,
+              "worst_fractal_dimension": null
+            },
+            "ctx": {
+              "error": {}
+            }
+          }
+        ]
+      }
+    }
+  },
+  "eligible_test_rows": 110,
+  "total_test_rows": 114,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "cpu_count": 5
+}

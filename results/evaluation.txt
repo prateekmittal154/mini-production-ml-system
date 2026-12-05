@@ -1,0 +1,20 @@
+Validation results:
+                       ap  recall  macro_f1  cost  threshold
+baseline_logistic  0.9946  0.9767    0.9721   7.0       0.50
+weighted_logistic  0.9949  0.9767    0.9906   5.0       0.95
+weighted_forest    0.9867  0.9535    0.9719  11.0       0.59
+Test results:
+                       ap  roc_auc  macro_f1  precision  recall  specificity  accuracy   brier    tn   fp   fn    tp  cost  threshold
+baseline_logistic  0.9936   0.9954    0.9716     0.9756  0.9524       0.9861    0.9737  0.0214  71.0  1.0  2.0  40.0  11.0       0.50
+weighted_logistic  0.9936   0.9954    0.9106     1.0000  0.7857       1.0000    0.9211  0.0242  72.0  0.0  9.0  33.0  45.0       0.95
+HTTP profiling:
+ concurrency  requests  p50_ms  p95_ms  p99_ms  throughput_rps  success  wall_seconds
+           1       200   3.095   4.175   6.258         301.579      200         0.663
+           4       200  10.682  16.390  19.404         360.584      200         0.555
+Range gate: 110 of 114 test rows eligible
+Robustness probes: {'valid': 200, 'one_null': 200, 'unknown_key': 422, 'extreme': 422, 'negative': 422, 'string': 422, 'all_null': 422}
+Mean-radius drift:
+       scenario     feature      psi       ks         ks_p
+       held_out mean_radius 0.038748 0.053352 9.549135e-01
+synthetic_shift mean_radius 1.019443 0.463883 3.879763e-17
+Release gate: HOLD; candidate cost=45, baseline cost=11; candidate recall=0.786, baseline recall=0.952.
